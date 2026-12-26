@@ -1,0 +1,8 @@
+torch>=2.2
+transformers>=4.51
+accelerate
+bitsandbytes
+rank-bm25
+pandas
+matplotlib
+pytest
