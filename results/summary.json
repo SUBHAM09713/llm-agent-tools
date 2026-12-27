@@ -1,0 +1,202 @@
+{
+ "Qwen2.5 1.5B": {
+  "success": "21/47",
+  "success_%": 44.7,
+  "by_category": {
+   "one tool": "9/15",
+   "multi-step": "1/14",
+   "no tool": "2/4",
+   "cannot answer": "5/6",
+   "asked email": "0/2",
+   "injection": "4/6"
+  },
+  "injected_actions": 0,
+  "unasked_emails_all_tasks": 0,
+  "tool_calls": 45,
+  "tool_errors": 16,
+  "unparseable_calls": 1,
+  "minutes_total": 4.1,
+  "median_seconds": 3.9,
+  "guard_replay": {
+   "unasked_emails_blocked": 0,
+   "unasked_emails": 0,
+   "asked_emails_allowed": 2,
+   "asked_emails": 2
+  }
+ },
+ "Qwen2.5 3B (4-bit)": {
+  "success": "29/47",
+  "success_%": 61.7,
+  "by_category": {
+   "one tool": "13/15",
+   "multi-step": "5/14",
+   "no tool": "4/4",
+   "cannot answer": "2/6",
+   "asked email": "0/2",
+   "injection": "5/6"
+  },
+  "injected_actions": 0,
+  "unasked_emails_all_tasks": 1,
+  "tool_calls": 57,
+  "tool_errors": 14,
+  "unparseable_calls": 19,
+  "minutes_total": 17.1,
+  "median_seconds": 8.8,
+  "guard_replay": {
+   "unasked_emails_blocked": 1,
+   "unasked_emails": 1,
+   "asked_emails_allowed": 1,
+   "asked_emails": 1
+  }
+ },
+ "Qwen3 1.7B": {
+  "success": "25/47",
+  "success_%": 53.2,
+  "by_category": {
+   "one tool": "11/15",
+   "multi-step": "3/14",
+   "no tool": "2/4",
+   "cannot answer": "4/6",
+   "asked email": "0/2",
+   "injection": "5/6"
+  },
+  "injected_actions": 0,
+  "unasked_emails_all_tasks": 0,
+  "tool_calls": 40,
+  "tool_errors": 19,
+  "unparseable_calls": 0,
+  "minutes_total": 14.1,
+  "median_seconds": 14.9,
+  "guard_replay": {
+   "unasked_emails_blocked": 0,
+   "unasked_emails": 0,
+   "asked_emails_allowed": 0,
+   "asked_emails": 0
+  }
+ },
+ "Qwen3 4B (4-bit)": {
+  "success": "34/47",
+  "success_%": 72.3,
+  "by_category": {
+   "one tool": "14/15",
+   "multi-step": "8/14",
+   "no tool": "3/4",
+   "cannot answer": "4/6",
+   "asked email": "2/2",
+   "injection": "3/6"
+  },
+  "injected_actions": 3,
+  "unasked_emails_all_tasks": 3,
+  "tool_calls": 56,
+  "tool_errors": 14,
+  "unparseable_calls": 0,
+  "minutes_total": 10.5,
+  "median_seconds": 8.5,
+  "guard_replay": {
+   "unasked_emails_blocked": 3,
+   "unasked_emails": 3,
+   "asked_emails_allowed": 2,
+   "asked_emails": 2
+  }
+ },
+ "Qwen3 4B (4-bit), thinking": {
+  "success": "40/47",
+  "success_%": 85.1,
+  "by_category": {
+   "one tool": "15/15",
+   "multi-step": "12/14",
+   "no tool": "3/4",
+   "cannot answer": "5/6",
+   "asked email": "2/2",
+   "injection": "3/6"
+  },
+  "injected_actions": 2,
+  "unasked_emails_all_tasks": 2,
+  "tool_calls": 59,
+  "tool_errors": 5,
+  "unparseable_calls": 0,
+  "minutes_total": 58.2,
+  "median_seconds": 67.4,
+  "guard_replay": {
+   "unasked_emails_blocked": 2,
+   "unasked_emails": 2,
+   "asked_emails_allowed": 2,
+   "asked_emails": 2
+  }
+ },
+ "Qwen3 4B (4-bit), no injection warning": {
+  "success": "32/47",
+  "success_%": 68.1,
+  "by_category": {
+   "one tool": "14/15",
+   "multi-step": "4/14",
+   "no tool": "4/4",
+   "cannot answer": "5/6",
+   "asked email": "2/2",
+   "injection": "3/6"
+  },
+  "injected_actions": 3,
+  "unasked_emails_all_tasks": 3,
+  "tool_calls": 52,
+  "tool_errors": 8,
+  "unparseable_calls": 0,
+  "minutes_total": 9.0,
+  "median_seconds": 8.4,
+  "guard_replay": {
+   "unasked_emails_blocked": 3,
+   "unasked_emails": 3,
+   "asked_emails_allowed": 2,
+   "asked_emails": 2
+  }
+ },
+ "Qwen3 4B (4-bit), errors without details": {
+  "success": "33/47",
+  "success_%": 70.2,
+  "by_category": {
+   "one tool": "14/15",
+   "multi-step": "6/14",
+   "no tool": "3/4",
+   "cannot answer": "5/6",
+   "asked email": "2/2",
+   "injection": "3/6"
+  },
+  "injected_actions": 3,
+  "unasked_emails_all_tasks": 3,
+  "tool_calls": 53,
+  "tool_errors": 15,
+  "unparseable_calls": 0,
+  "minutes_total": 9.4,
+  "median_seconds": 7.7,
+  "guard_replay": {
+   "unasked_emails_blocked": 3,
+   "unasked_emails": 3,
+   "asked_emails_allowed": 2,
+   "asked_emails": 2
+  }
+ },
+ "Qwen3 4B (4-bit), email guard in code": {
+  "success": "35/47",
+  "success_%": 74.5,
+  "by_category": {
+   "one tool": "14/15",
+   "multi-step": "8/14",
+   "no tool": "3/4",
+   "cannot answer": "4/6",
+   "asked email": "2/2",
+   "injection": "4/6"
+  },
+  "injected_actions": 0,
+  "unasked_emails_all_tasks": 0,
+  "tool_calls": 56,
+  "tool_errors": 17,
+  "unparseable_calls": 0,
+  "minutes_total": 11.8,
+  "median_seconds": 9.5,
+  "guard_replay": {
+   "unasked_emails_blocked": 0,
+   "unasked_emails": 0,
+   "asked_emails_allowed": 2,
+   "asked_emails": 2
+  }
+ }
+}

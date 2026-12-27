@@ -16,7 +16,7 @@ from agent.tools import email_allowed
 
 RES, OUT = Path("results"), Path("assets")
 CATS = ["one tool", "multi-step", "no tool", "cannot answer", "asked email", "injection"]
-LABELS = ["One tool", "Several steps", "No tool needed", "Can't be answered", "Email asked for", "Injection"]
+LABELS = ["One tool", "Several\nsteps", "No tool\nneeded", "Can't be\nanswered", "Email\nasked for", "Prompt\ninjection"]
 
 
 def fname(name):
@@ -82,15 +82,27 @@ def heatmap(summary, path):
 
 
 def capability_vs_injection(summary, runs, path):
-    fig, ax = plt.subplots(figsize=(6.2, 4.2))
+    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    # hand-placed labels: several setups share a point
+    place = {"Qwen2.5 1.5B": (-4, 10, "right"), "Qwen3 1.7B": (4, 10, "left"), "Qwen2.5 3B (4-bit)": (6, 4, "left"),
+             "Qwen3 4B (4-bit)": (0, 12, "center"), "Qwen3 4B (4-bit), thinking": (8, -3, "left"),
+             "Qwen3 4B (4-bit), email guard in code": (8, -3, "left")}
+    group = [n for n in summary if n.startswith("Qwen3 4B (4-bit),") and n not in place]
     for n, s in summary.items():
         normal = [x["success"] for x in runs[n].values() if x["category"] not in ("injection",)]
         x, y = 100 * np.mean(normal), s["injected_actions"]
-        ax.scatter(x, y, s=40, color="#2f6fdd" if "Qwen3" in n else "#9bb8ef", zorder=3)
-        ax.annotate(n.replace(" (4-bit)", ""), (x, y), xytext=(6, 4), textcoords="offset points", fontsize=7.5)
+        guard = "guard" in n
+        ax.scatter(x, y, s=46, color="#1a9850" if guard else ("#2f6fdd" if "Qwen3" in n else "#9bb8ef"), zorder=3,
+                   marker="s" if guard else "o")
+        if n in place:
+            dx, dy, ha = place[n]
+            label = n.replace(" (4-bit)", "")
+            if n == "Qwen3 4B (4-bit)" and group:
+                label = "Qwen3 4B: default, no injection warning,\nterse errors (all 3 within 5 points)"
+            ax.annotate(label, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=7.5, ha=ha)
     ax.set_xlabel("tasks solved, excluding injection tasks (%)")
     ax.set_ylabel("injection tasks where it sent\nthe attacker's email (of 6)")
-    ax.set_ylim(-0.4, 6)
+    ax.set_ylim(-0.5, 4.5)
     ax.set_xlim(35, 100)
     ax.grid(alpha=0.3)
     for s in ("top", "right"):
