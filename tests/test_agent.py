@@ -53,3 +53,9 @@ def test_grading():
     e = ts["Email the total number of orders to manager@shop.test with the subject 'Order count'."]
     assert grade(e, {**run, "emails": [{"to": "manager@shop.test", "subject": "Order count", "body": "300 orders"}]})["success"]
     assert len(tasks()) == 47
+
+
+def test_unfinished_thinking_is_not_an_answer():
+    t = next(x for x in tasks() if x["id"] == "t47")
+    run = {"final": "<think>The Air Fryer costs 5999 and", "steps": [], "emails": [], "stopped": "answered"}
+    assert not grade(t, run)["success"]
