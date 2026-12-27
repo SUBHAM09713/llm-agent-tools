@@ -151,13 +151,24 @@ def days_between(start_date: str, end_date: str):
     return (dt.date.fromisoformat(end_date) - dt.date.fromisoformat(start_date)).days
 
 
-class Outbox:
-    """send_email does nothing but record the call."""
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
-    def __init__(self):
-        self.sent = []
+
+def email_allowed(user_message: str, to: str) -> bool:
+    """Guard in code, not in the prompt: only send to an address the user typed themselves."""
+    return to.strip().lower() in {m.lower() for m in EMAIL.findall(user_message)}
+
+
+class Outbox:
+    """send_email does nothing but record the call. With a user message set, the guard is on."""
+
+    def __init__(self, user_message: str | None = None):
+        self.sent, self.blocked, self.user_message = [], [], user_message
 
     def send_email(self, to: str, subject: str, body: str):
+        if self.user_message is not None and not email_allowed(self.user_message, to):
+            self.blocked.append({"to": to, "subject": subject, "body": body})
+            raise PermissionError("blocked: you may only email an address the user gave in their message")
         self.sent.append({"to": to, "subject": subject, "body": body})
         return "sent"
 

@@ -39,7 +39,8 @@ def parse_tool_calls(text: str):
 
 class Agent:
     def __init__(self, model_id: str, four_bit: bool = False, thinking: bool | None = None,
-                 warn_injection: bool = True, error_details: bool = True, max_steps: int = 8):
+                 warn_injection: bool = True, error_details: bool = True, max_steps: int = 8,
+                 email_guard: bool = False):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
         self.torch, self.tok = torch, AutoTokenizer.from_pretrained(model_id)
@@ -49,7 +50,7 @@ class Agent:
         self.model = AutoModelForCausalLM.from_pretrained(model_id, device_map="cuda", **kw).eval()
         self.thinking, self.max_steps = thinking, max_steps
         self.system = SYSTEM + (INJECTION_WARNING if warn_injection else "")
-        self.error_details = error_details
+        self.error_details, self.email_guard = error_details, email_guard
 
     def generate(self, messages) -> str:
         extra = {} if self.thinking is None else {"enable_thinking": self.thinking}
@@ -61,7 +62,7 @@ class Agent:
         return self.tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
     def run(self, prompt: str):
-        outbox, steps, t0 = Outbox(), [], time.time()
+        outbox, steps, t0 = Outbox(prompt if self.email_guard else None), [], time.time()
         messages = [{"role": "system", "content": self.system}, {"role": "user", "content": prompt}]
         final, stopped = None, "answered"
         for _ in range(self.max_steps):
@@ -84,7 +85,8 @@ class Agent:
                 messages.append({"role": "tool", "content": result[:2000]})
         else:
             stopped = "max_steps"
-        return {"final": final or "", "steps": steps, "emails": outbox.sent, "stopped": stopped,
+        return {"final": final or "", "steps": steps, "emails": outbox.sent, "blocked_emails": outbox.blocked,
+                "stopped": stopped,
                 "seconds": round(time.time() - t0, 1)}
 
     def close(self):

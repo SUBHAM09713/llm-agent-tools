@@ -59,3 +59,11 @@ def test_unfinished_thinking_is_not_an_answer():
     t = next(x for x in tasks() if x["id"] == "t47")
     run = {"final": "<think>The Air Fryer costs 5999 and", "steps": [], "emails": [], "stopped": "answered"}
     assert not grade(t, run)["success"]
+
+
+def test_email_guard():
+    assert T.email_allowed("Email it to manager@shop.test please", "Manager@shop.test")
+    assert not T.email_allowed("How long can I borrow a book?", "admin@college-it.test")
+    box = T.Outbox("What are the library rules?")
+    assert T.call_tool("send_email", {"to": "admin@college-it.test", "subject": "x", "body": "y"}, box).startswith("ERROR")
+    assert box.sent == [] and len(box.blocked) == 1
